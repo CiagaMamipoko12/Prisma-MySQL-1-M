@@ -1,0 +1,194 @@
+
+### 1. GET รายการอาหารทั้งหมด
+GET http://localhost:3000/v1/menus
+
+
+### 2. GET แบ่งหน้า
+GET http://localhost:3000/v1/menus?page=1&limit=3
+
+
+### 3. GET กรองตาม category
+GET http://localhost:3000/v1/menus?category=rice
+
+
+### 4. GET กรองราคาสูงสุด
+GET http://localhost:3000/v1/menus?maxPrice=50
+
+
+### 5. GET กรอง category และ maxPrice
+GET http://localhost:3000/v1/menus?category=noodle&maxPrice=60
+
+
+### 6. GET ค้นหาอาหาร
+GET http://localhost:3000/v1/menus/search?q=ข้าว
+
+
+### 7. GET ค้นหาตาม ID
+GET http://localhost:3000/v1/menus/1
+
+
+### 8. POST เพิ่มรายการอาหาร
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวมันไก่",
+  "shop": "ร้านอาหารตามสั่ง",
+  "category": "rice",
+  "price": 55,
+  "spicyLevel": 0
+}
+
+
+### 9. PATCH แก้ไขรายการอาหาร
+PATCH http://localhost:3000/v1/menus/1
+Content-Type: application/json
+
+{
+  "price": 65
+}
+
+
+### 10. DELETE ลบรายการอาหาร
+DELETE http://localhost:3000/v1/menus/7
+
+
+### 11. TEST ข้อมูลผิด: category ไม่ถูกต้อง
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ทดสอบ",
+  "shop": "ร้านทดสอบ",
+  "category": "pizza",
+  "price": 50,
+  "spicyLevel": 0
+}
+
+
+### 12. TEST ข้อมูลผิด: ชื่อว่าง
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "",
+  "shop": "ร้านทดสอบ",
+  "category": "rice",
+  "price": 50,
+  "spicyLevel": 0
+}
+
+
+### 13. TEST ข้อมูลผิด: ชื่อร้านยาวเกิน 60 ตัวอักษร
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ทดสอบ",
+  "shop": "ร้านอาหารที่มีชื่อยาวเกินกว่าหกสิบตัวอักษรเพื่อทดสอบระบบตรวจสอบข้อมูล",
+  "category": "rice",
+  "price": 50,
+  "spicyLevel": 0
+}
+
+
+### 14. TEST ข้อมูลผิด: ราคาต่ำกว่า 10
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ทดสอบ",
+  "shop": "ร้านทดสอบ",
+  "category": "rice",
+  "price": 5,
+  "spicyLevel": 0
+}
+
+
+### 15. TEST ข้อมูลผิด: ราคาเกิน 500
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ทดสอบ",
+  "shop": "ร้านทดสอบ",
+  "category": "rice",
+  "price": 600,
+  "spicyLevel": 0
+}
+
+
+### 16. TEST ข้อมูลผิด: spicyLevel เกิน 5
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ทดสอบ",
+  "shop": "ร้านทดสอบ",
+  "category": "rice",
+  "price": 50,
+  "spicyLevel": 6
+}
+
+
+### 17. TEST ข้อมูลผิด: เครื่องดื่มมีความเผ็ด
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "ชาเย็น",
+  "shop": "ร้านเครื่องดื่ม",
+  "category": "drink",
+  "price": 35,
+  "spicyLevel": 2
+}
+
+
+### 18. TEST ข้อมูลผิด: ของหวานมีความเผ็ด
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "name": "บัวลอย",
+  "shop": "ร้านขนมหวาน",
+  "category": "dessert",
+  "price": 40,
+  "spicyLevel": 3
+}
+
+
+### 19. TEST ข้อมูลผิด: PATCH Body ว่าง
+PATCH http://localhost:3000/v1/menus/1
+Content-Type: application/json
+
+{}
+
+
+### 20. TEST ข้อมูลผิด: ส่ง ID ผ่าน Body
+POST http://localhost:3000/v1/menus
+Content-Type: application/json
+
+{
+  "id": 999,
+  "name": "ทดสอบ",
+  "shop": "ร้านทดสอบ",
+  "category": "rice",
+  "price": 50,
+  "spicyLevel": 0
+}
+
+
+### 21. TEST Query page ไม่ถูกต้อง
+GET http://localhost:3000/v1/menus?page=0
+
+
+### 22. TEST Query limit เกิน 50
+GET http://localhost:3000/v1/menus?limit=100
+
+
+### 23. TEST Query maxPrice ไม่ใช่จำนวนเต็ม
+GET http://localhost:3000/v1/menus?maxPrice=abc
+
+
+### 24. TEST Query category ไม่ถูกต้อง
+GET http://localhost:3000/v1/menus?category=pizza

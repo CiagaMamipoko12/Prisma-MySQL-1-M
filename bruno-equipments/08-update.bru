@@ -1,0 +1,19 @@
+meta {
+  name: 08 แก้ไขบางเขตข้อมูล - 200
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/{{equipmentId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "pricePerDay": 500, "stock": 3 }
+}
+
+assert {
+  res.status: eq 200
+}

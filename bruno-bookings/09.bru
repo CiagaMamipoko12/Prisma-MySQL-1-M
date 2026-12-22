@@ -1,0 +1,19 @@
+meta {
+  name: 09 แก้เฉพาะ hours จนเกิน 20 (400) รายการที่ 10 เริ่ม 18 โมง
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/10
+  body: json
+  auth: none
+}
+
+body:json {
+  { "hours": 3 }
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,32 @@
+meta {
+  name: 04 เพิ่มรายการอาหาร - 201
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ข้าวมันไก่",
+    "sku": "MN-0011",
+    "shop": "ร้านอาหารตามสั่ง",
+    "category": "rice",
+    "price": 55.50,
+    "spicyLevel": 0
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("menuId", res.body.id);
+  }
+}

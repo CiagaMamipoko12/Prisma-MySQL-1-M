@@ -1,0 +1,15 @@
+meta {
+  name: 21 ค้นหาโดยไม่ใส่ q - 400
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{baseUrl}}/search
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

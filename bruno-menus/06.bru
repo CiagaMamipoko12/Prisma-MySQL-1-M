@@ -1,0 +1,15 @@
+meta {
+  name: 06 อ่านรายการที่เพิ่งเพิ่ม - 200
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/{{menuId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

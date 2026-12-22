@@ -1,0 +1,19 @@
+meta {
+  name: 21 PATCH body ว่าง - 400
+  type: http
+  seq: 21
+}
+
+patch {
+  url: {{baseUrl}}/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,33 @@
+meta {
+  name: 03 เพิ่มอุปกรณ์ใหม่ - 201
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Fuji Camera",
+    "assetCode": "EQ-0011",
+    "category": "camera",
+    "status": "available",
+    "pricePerDay": 450.50,
+    "year": 2568,
+    "stock": 1
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("equipmentId", res.body.id);
+  }
+}

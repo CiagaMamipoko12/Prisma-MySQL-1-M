@@ -1,0 +1,20 @@
+meta {
+  name: 02 กรอง category และ maxPrice - 200
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}?category=noodle&maxPrice=60
+  body: none
+  auth: none
+}
+
+params:query {
+  category: noodle
+  maxPrice: 60
+}
+
+assert {
+  res.status: eq 200
+}

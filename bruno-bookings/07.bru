@@ -1,0 +1,31 @@
+meta {
+  name: 07 จองพอดี 20 นาฬิกา 16+4 (201)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R402",
+    "bookedBy": "Golf",
+    "date": "2026-12-22",
+    "startHour": 16,
+    "hours": 4
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("edgeId", res.body.id);
+  }
+}

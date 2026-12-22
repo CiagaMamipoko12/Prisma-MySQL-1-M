@@ -1,0 +1,19 @@
+meta {
+  name: 10 แก้ไขบางเขตข้อมูล (200)
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/{{bookingId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "startHour": 10, "hours": 3 }
+}
+
+assert {
+  res.status: eq 200
+}

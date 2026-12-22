@@ -1,0 +1,19 @@
+meta {
+  name: 22 page ต่ำกว่า 1 - 400
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}?page=0
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 0
+}
+
+assert {
+  res.status: eq 400
+}

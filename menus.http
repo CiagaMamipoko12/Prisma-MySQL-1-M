@@ -1,0 +1,115 @@
+@baseUrl = http://localhost:3000/v1/menus
+
+### 1. รายการทั้งหมด (200)
+GET {{baseUrl}}?page=1&limit=5
+
+### 2. กรอง category และ maxPrice (200)
+GET {{baseUrl}}?category=noodle&maxPrice=60
+
+### 3. ค้นหา (200)
+GET {{baseUrl}}/search?q=ข้าว
+
+### 4. เพิ่มรายการอาหาร (201)
+# @name createMenu
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "ข้าวมันไก่",
+  "sku": "MN-0011",
+  "shop": "ร้านอาหารตามสั่ง",
+  "category": "rice",
+  "price": 55.50,
+  "spicyLevel": 0
+}
+
+### 5. sku ซ้ำ (409 field เป็น sku)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "ข้าวมันไก่ทอด",
+  "sku": "MN-0011",
+  "shop": "ร้านอาหารตามสั่ง",
+  "category": "rice",
+  "price": 60,
+  "spicyLevel": 0
+}
+
+### 6. อ่านรายการที่เพิ่งเพิ่ม (200)
+GET {{baseUrl}}/{{createMenu.response.body.$.id}}
+
+### 7. แก้ไขบางเขตข้อมูล (200)
+PATCH {{baseUrl}}/{{createMenu.response.body.$.id}}
+Content-Type: application/json
+
+{ "price": 65, "spicyLevel": 1 }
+
+### 8. แก้ไขรายการที่ไม่มีอยู่ (404)
+PATCH {{baseUrl}}/999999
+Content-Type: application/json
+
+{ "price": 60 }
+
+### 9. ลบ (204)
+DELETE {{baseUrl}}/{{createMenu.response.body.$.id}}
+
+### 10. อ่านหลังลบ (404)
+GET {{baseUrl}}/{{createMenu.response.body.$.id}}
+
+### 11. ลบรายการที่ไม่มีอยู่ (404)
+DELETE {{baseUrl}}/999999
+
+### 12. id ไม่ใช่ตัวเลข (400 field เป็น id)
+GET {{baseUrl}}/abc
+
+### 13. name ว่าง (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "   ", "shop": "ร้านทดสอบ", "category": "rice", "price": 50, "spicyLevel": 0 }
+
+### 14. ราคาติดลบ (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "ทดสอบ", "shop": "ร้านทดสอบ", "category": "rice", "price": -1, "spicyLevel": 0 }
+
+### 15. ราคาเกินสองตำแหน่ง (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "ทดสอบ", "shop": "ร้านทดสอบ", "category": "rice", "price": 10.555, "spicyLevel": 0 }
+
+### 16. spicyLevel เกิน 5 (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "ทดสอบ", "shop": "ร้านทดสอบ", "category": "rice", "price": 50, "spicyLevel": 6 }
+
+### 17. sku ยาวเกิน 20 (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "ทดสอบ", "sku": "MN-123456789012345678", "shop": "ร้านทดสอบ", "category": "rice", "price": 50, "spicyLevel": 0 }
+
+### 18. เครื่องดื่มแต่เผ็ด (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "ชาเผ็ด", "shop": "ร้านเครื่องดื่ม", "category": "drink", "price": 30, "spicyLevel": 2 }
+
+### 19. แก้เครื่องดื่มเดิมให้เผ็ด (400)
+PATCH {{baseUrl}}/3
+Content-Type: application/json
+
+{ "spicyLevel": 3 }
+
+### 20. PATCH body ว่าง (400)
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{}
+
+### 21. ค้นหาโดยไม่ใส่ q (400)
+GET {{baseUrl}}/search

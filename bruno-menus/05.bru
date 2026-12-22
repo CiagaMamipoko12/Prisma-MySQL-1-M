@@ -1,0 +1,27 @@
+meta {
+  name: 05 sku ซ้ำ - 409
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ข้าวมันไก่ทอด",
+    "sku": "MN-0011",
+    "shop": "ร้านอาหารตามสั่ง",
+    "category": "rice",
+    "price": 60,
+    "spicyLevel": 0
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.errors[0].field: eq sku
+}

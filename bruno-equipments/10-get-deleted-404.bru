@@ -1,0 +1,15 @@
+meta {
+  name: 10 อ่านหลังลบ - 404
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/{{equipmentId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

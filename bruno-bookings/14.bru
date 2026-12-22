@@ -1,0 +1,15 @@
+meta {
+  name: 14 อ่านหลังลบ (404)
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/{{bookingId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

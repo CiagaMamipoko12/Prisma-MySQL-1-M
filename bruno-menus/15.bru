@@ -1,0 +1,19 @@
+meta {
+  name: 15 ราคาเกินสองตำแหน่ง - 400
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "ทดสอบ", "shop": "ร้านทดสอบ", "category": "rice", "price": 10.555, "spicyLevel": 0 }
+}
+
+assert {
+  res.status: eq 400
+}

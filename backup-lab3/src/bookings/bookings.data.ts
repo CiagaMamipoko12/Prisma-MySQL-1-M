@@ -1,0 +1,42 @@
+export const bookingsData = [
+    {
+        id: 1,
+        room: 'R301',
+        bookedBy: 'สมชาย ใจดี',
+        date: '2026-12-10',
+        startHour: 9,
+        hours: 2,
+    },
+    {
+        id: 2,
+        room: 'R302',
+        bookedBy: 'สมหญิง รักเรียน',
+        date: '2026-12-10',
+        startHour: 13,
+        hours: 1,
+    },
+    {
+        id: 3,
+        room: 'R401',
+        bookedBy: 'วิชัย ตั้งใจ',
+        date: '2026-12-11',
+        startHour: 10,
+        hours: 3,
+    },
+    {
+        id: 4,
+        room: 'R402',
+        bookedBy: 'สุดา ขยันเรียน',
+        date: '2026-12-12',
+        startHour: 14,
+        hours: 2,
+    },
+    {
+        id: 5,
+        room: 'R301',
+        bookedBy: 'กิตติพงษ์ นักศึกษา',
+        date: '2026-12-13',
+        startHour: 8,
+        hours: 4,
+    },
+];

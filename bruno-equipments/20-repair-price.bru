@@ -1,0 +1,19 @@
+meta {
+  name: 20 กำลังซ่อมแต่มีราคาเช่า - 400
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "Broken", "category": "camera", "status": "repair", "pricePerDay": 500, "year": 2568 }
+}
+
+assert {
+  res.status: eq 400
+}

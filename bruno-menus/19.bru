@@ -1,0 +1,19 @@
+meta {
+  name: 19 แก้เครื่องดื่มเดิมให้เผ็ด - 400
+  type: http
+  seq: 19
+}
+
+patch {
+  url: {{baseUrl}}/3
+  body: json
+  auth: none
+}
+
+body:json {
+  { "spicyLevel": 3 }
+}
+
+assert {
+  res.status: eq 400
+}

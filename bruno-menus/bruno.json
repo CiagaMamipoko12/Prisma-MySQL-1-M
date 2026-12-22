@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "menus-api",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

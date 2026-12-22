@@ -1,0 +1,56 @@
+model FoodType {
+  id          Int                  @id @default(autoincrement())
+  name        String               @unique @db.VarChar(60)
+  restaurants RestaurantFoodType[]
+
+  @@map("food_types")
+}
+
+model Restaurant {
+  id             Int                  @id @default(autoincrement())
+  tatPlaceId     String               @unique @db.VarChar(24)
+  nameTh         String               @db.VarChar(150)
+  nameEn         String?              @db.VarChar(150)
+  address        String?              @db.VarChar(255)
+  postcode       String?              @db.Char(5)
+  latitude       Decimal?             @db.Decimal(9, 6)
+  longitude      Decimal?             @db.Decimal(9, 6)
+  phone          String?              @db.VarChar(150)
+  email          String?              @db.VarChar(200)
+  website        String?              @db.VarChar(255)
+  facebook       String?              @db.VarChar(255)
+  highlight      String?              @db.VarChar(255)
+  recommendFood  String?              @db.Text
+  openingNote    String?              @db.Text
+  acceptsCredit  Boolean
+  acceptsCash    Boolean
+  districtId     Int
+  district       District             @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  foodTypes      RestaurantFoodType[]
+  michelinAwards MichelinAward[]
+  createdAt      DateTime             @default(now())
+
+  @@index([postcode])
+  @@index([nameTh])
+  @@map("restaurants")
+}
+
+model RestaurantFoodType {
+  restaurantId Int
+  foodTypeId   Int
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  foodType     FoodType   @relation(fields: [foodTypeId], references: [id], onDelete: Cascade)
+
+  @@id([restaurantId, foodTypeId])
+  @@map("restaurant_food_types")
+}
+
+model MichelinAward {
+  id           Int        @id @default(autoincrement())
+  restaurantId Int
+  year         Int        @db.SmallInt
+  level        String?    @db.VarChar(20)
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@map("michelin_awards")
+}

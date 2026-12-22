@@ -1,0 +1,134 @@
+@baseUrl = http://localhost:3000/v1/bookings
+
+### 1. รายการทั้งหมด (200)
+GET {{baseUrl}}?page=1&limit=5
+
+### 2. กรองห้องและวันที่ (200)
+GET {{baseUrl}}?room=R301&date=2026-12-10
+
+### 3. ค้นหาชื่อผู้จอง (200)
+GET {{baseUrl}}/search?q=สม
+
+### 4. จองห้องใหม่ (201)
+# @name createBooking
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookingCode": "BK-0011",
+  "bookedBy": "Golf",
+  "date": "2026-12-22",
+  "startHour": 9,
+  "hours": 2
+}
+
+### 5. bookingCode ซ้ำ (409 field เป็น bookingCode)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "room": "R302",
+  "bookingCode": "BK-0011",
+  "bookedBy": "Jan",
+  "date": "2026-12-23",
+  "startHour": 13,
+  "hours": 1
+}
+
+### 6. จองแล้วเกิน 20 นาฬิกา 18+4 (400 field เป็น hours)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "room": "R401",
+  "bookedBy": "Golf",
+  "date": "2026-12-22",
+  "startHour": 18,
+  "hours": 4
+}
+
+### 7. จองพอดี 20 นาฬิกา 16+4 (201)
+# @name edgeBooking
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "room": "R402",
+  "bookedBy": "Golf",
+  "date": "2026-12-22",
+  "startHour": 16,
+  "hours": 4
+}
+
+### 8. อ่านรายการที่เพิ่งจอง (200)
+GET {{baseUrl}}/{{createBooking.response.body.$.id}}
+
+### 9. แก้เฉพาะ hours จนเกิน 20 (400) รายการที่ 10 เริ่ม 18 โมง
+PATCH {{baseUrl}}/10
+Content-Type: application/json
+
+{ "hours": 3 }
+
+### 10. แก้ไขบางเขตข้อมูล (200)
+PATCH {{baseUrl}}/{{createBooking.response.body.$.id}}
+Content-Type: application/json
+
+{ "startHour": 10, "hours": 3 }
+
+### 11. แก้ไขรายการที่ไม่มีอยู่ (404)
+PATCH {{baseUrl}}/999999
+Content-Type: application/json
+
+{ "hours": 1 }
+
+### 12. ลบรายการที่จองไว้ (204)
+DELETE {{baseUrl}}/{{createBooking.response.body.$.id}}
+
+### 13. ลบรายการที่จองพอดี 20 นาฬิกา (204)
+DELETE {{baseUrl}}/{{edgeBooking.response.body.$.id}}
+
+### 14. อ่านหลังลบ (404)
+GET {{baseUrl}}/{{createBooking.response.body.$.id}}
+
+### 15. id ไม่ใช่ตัวเลข (400 field เป็น id)
+GET {{baseUrl}}/abc
+
+### 16. ห้องไม่ถูกต้อง (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "room": "R501", "bookedBy": "Golf", "date": "2026-12-22", "startHour": 9, "hours": 2 }
+
+### 17. startHour น้อยกว่า 8 (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "room": "R301", "bookedBy": "Golf", "date": "2026-12-22", "startHour": 7, "hours": 2 }
+
+### 18. hours เกิน 4 (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "room": "R301", "bookedBy": "Golf", "date": "2026-12-22", "startHour": 9, "hours": 5 }
+
+### 19. bookingCode ยาวเกิน 20 (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "room": "R301", "bookingCode": "BK-123456789012345678", "bookedBy": "Golf", "date": "2026-12-22", "startHour": 9, "hours": 2 }
+
+### 20. วันที่ไม่มีจริง (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "room": "R301", "bookedBy": "Golf", "date": "2026-02-31", "startHour": 9, "hours": 2 }
+
+### 21. PATCH body ว่าง (400)
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{}
+
+### 22. ค้นหาโดยไม่ใส่ q (400)
+GET {{baseUrl}}/search

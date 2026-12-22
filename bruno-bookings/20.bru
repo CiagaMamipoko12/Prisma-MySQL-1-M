@@ -1,0 +1,19 @@
+meta {
+  name: 20 วันที่ไม่มีจริง (400)
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "room": "R301", "bookedBy": "Golf", "date": "2026-02-31", "startHour": 9, "hours": 2 }
+}
+
+assert {
+  res.status: eq 400
+}

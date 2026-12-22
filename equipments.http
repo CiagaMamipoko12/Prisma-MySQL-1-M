@@ -1,0 +1,117 @@
+@baseUrl = http://localhost:3000/v1/equipments
+
+### 1. รายการทั้งหมด แบ่งหน้า (200)
+GET {{baseUrl}}?page=1&limit=5
+
+### 2. กรองตาม category (200)
+GET {{baseUrl}}?category=camera
+
+### 3. เพิ่มอุปกรณ์ใหม่ (201)
+# @name createEquipment
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Fuji Camera",
+  "assetCode": "EQ-0011",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 450.50,
+  "year": 2568,
+  "stock": 1
+}
+
+### 4. assetCode ซ้ำ (409 field เป็น assetCode)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "name": "Another Camera",
+  "assetCode": "EQ-0011",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 300,
+  "year": 2568,
+  "stock": 1
+}
+
+### 5. อ่านรายการที่เพิ่งเพิ่ม (200)
+GET {{baseUrl}}/{{createEquipment.response.body.$.id}}
+
+### 6. ยืมครั้งแรก (200 stock เหลือ 0)
+POST {{baseUrl}}/{{createEquipment.response.body.$.id}}/borrow
+
+### 7. ยืมซ้ำเมื่อ stock เป็น 0 (400 field เป็น stock)
+POST {{baseUrl}}/{{createEquipment.response.body.$.id}}/borrow
+
+### 8. แก้ไขบางเขตข้อมูล (200)
+PATCH {{baseUrl}}/{{createEquipment.response.body.$.id}}
+Content-Type: application/json
+
+{ "pricePerDay": 500, "stock": 3 }
+
+### 9. ลบ (204)
+DELETE {{baseUrl}}/{{createEquipment.response.body.$.id}}
+
+### 10. อ่านหลังลบ (404)
+GET {{baseUrl}}/{{createEquipment.response.body.$.id}}
+
+### 11. แก้ไข id ที่ไม่มี (404)
+PATCH {{baseUrl}}/999999
+Content-Type: application/json
+
+{ "stock": 1 }
+
+### 12. ลบ id ที่ไม่มี (404)
+DELETE {{baseUrl}}/999999
+
+### 13. ยืม id ที่ไม่มี (404)
+POST {{baseUrl}}/999999/borrow
+
+### 14. id ไม่ใช่ตัวเลข (400 field เป็น id)
+GET {{baseUrl}}/abc
+
+### 15. name ว่าง (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "   ", "category": "camera", "status": "available", "pricePerDay": 500, "year": 2568 }
+
+### 16. ราคาติดลบ (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "Test", "category": "camera", "status": "available", "pricePerDay": -1, "year": 2568 }
+
+### 17. ราคาเกินสองตำแหน่ง (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "Test", "category": "camera", "status": "available", "pricePerDay": 10.555, "year": 2568 }
+
+### 18. stock ติดลบ (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "Test", "category": "camera", "status": "available", "pricePerDay": 500, "year": 2568, "stock": -1 }
+
+### 19. category ไม่ถูกต้อง (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "Test", "category": "tablet", "status": "available", "pricePerDay": 500, "year": 2568 }
+
+### 20. กำลังซ่อมแต่มีราคาเช่า (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "name": "Broken", "category": "camera", "status": "repair", "pricePerDay": 500, "year": 2568 }
+
+### 21. PATCH body ว่าง (400)
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{}
+
+### 22. page ต่ำกว่า 1 (400)
+GET {{baseUrl}}?page=0

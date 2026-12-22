@@ -1,0 +1,15 @@
+meta {
+  name: 11 ลบรายการที่ไม่มีอยู่ - 404
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{baseUrl}}/999999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

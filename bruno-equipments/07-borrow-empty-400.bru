@@ -1,0 +1,16 @@
+meta {
+  name: 07 ยืมซ้ำเมื่อ stock เป็น 0 - 400
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/{{equipmentId}}/borrow
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+  res.body.errors[0].field: eq stock
+}

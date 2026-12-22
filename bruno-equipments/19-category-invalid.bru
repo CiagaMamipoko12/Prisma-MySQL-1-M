@@ -1,0 +1,19 @@
+meta {
+  name: 19 category ไม่ถูกต้อง - 400
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "Test", "category": "tablet", "status": "available", "pricePerDay": 500, "year": 2568 }
+}
+
+assert {
+  res.status: eq 400
+}

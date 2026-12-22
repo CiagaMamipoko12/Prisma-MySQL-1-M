@@ -1,0 +1,15 @@
+meta {
+  name: 05 อ่านรายการที่เพิ่งเพิ่ม - 200
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/{{equipmentId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

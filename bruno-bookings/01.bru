@@ -1,0 +1,20 @@
+meta {
+  name: 01 รายการทั้งหมด (200)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}?page=1&limit=5
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  limit: 5
+}
+
+assert {
+  res.status: eq 200
+}

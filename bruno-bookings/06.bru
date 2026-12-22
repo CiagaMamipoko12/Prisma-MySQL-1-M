@@ -1,0 +1,26 @@
+meta {
+  name: 06 จองแล้วเกิน 20 นาฬิกา 18+4 (400 field เป็น hours)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R401",
+    "bookedBy": "Golf",
+    "date": "2026-12-22",
+    "startHour": 18,
+    "hours": 4
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.errors[0].field: eq hours
+}

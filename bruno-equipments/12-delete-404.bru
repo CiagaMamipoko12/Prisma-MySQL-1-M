@@ -1,0 +1,15 @@
+meta {
+  name: 12 ลบ id ที่ไม่มี - 404
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/999999
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

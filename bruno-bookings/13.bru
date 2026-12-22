@@ -1,0 +1,15 @@
+meta {
+  name: 13 ลบรายการที่จองพอดี 20 นาฬิกา (204)
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/{{edgeId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}

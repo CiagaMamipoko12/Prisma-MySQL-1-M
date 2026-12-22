@@ -1,0 +1,28 @@
+meta {
+  name: 04 assetCode ซ้ำ - 409
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Another Camera",
+    "assetCode": "EQ-0011",
+    "category": "camera",
+    "status": "available",
+    "pricePerDay": 300,
+    "year": 2568,
+    "stock": 1
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.errors[0].field: eq assetCode
+}

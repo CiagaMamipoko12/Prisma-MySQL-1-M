@@ -1,0 +1,15 @@
+meta {
+  name: 08 อ่านรายการที่เพิ่งจอง (200)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/{{bookingId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

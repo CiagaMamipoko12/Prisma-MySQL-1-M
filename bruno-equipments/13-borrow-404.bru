@@ -1,0 +1,15 @@
+meta {
+  name: 13 ยืม id ที่ไม่มี - 404
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/999999/borrow
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

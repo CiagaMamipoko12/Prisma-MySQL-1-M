@@ -1,0 +1,19 @@
+meta {
+  name: 03 ค้นหา - 200
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/search?q=ข้าว
+  body: none
+  auth: none
+}
+
+params:query {
+  q: ข้าว
+}
+
+assert {
+  res.status: eq 200
+}

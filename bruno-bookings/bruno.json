@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "bookings-api",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

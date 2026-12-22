@@ -1,0 +1,19 @@
+meta {
+  name: 17 ราคาเกินสองตำแหน่ง - 400
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "Test", "category": "camera", "status": "available", "pricePerDay": 10.555, "year": 2568 }
+}
+
+assert {
+  res.status: eq 400
+}

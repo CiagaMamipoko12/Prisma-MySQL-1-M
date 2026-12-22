@@ -1,0 +1,19 @@
+meta {
+  name: 17 startHour น้อยกว่า 8 (400)
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "room": "R301", "bookedBy": "Golf", "date": "2026-12-22", "startHour": 7, "hours": 2 }
+}
+
+assert {
+  res.status: eq 400
+}

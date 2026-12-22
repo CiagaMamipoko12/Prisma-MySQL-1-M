@@ -1,0 +1,27 @@
+meta {
+  name: 05 bookingCode ซ้ำ (409 field เป็น bookingCode)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R302",
+    "bookingCode": "BK-0011",
+    "bookedBy": "Jan",
+    "date": "2026-12-23",
+    "startHour": 13,
+    "hours": 1
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.errors[0].field: eq bookingCode
+}

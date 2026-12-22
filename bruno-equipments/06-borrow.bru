@@ -1,0 +1,16 @@
+meta {
+  name: 06 ยืมครั้งแรก - 200
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/{{equipmentId}}/borrow
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.stock: eq 0
+}

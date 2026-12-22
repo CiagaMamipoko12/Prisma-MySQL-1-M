@@ -1,0 +1,15 @@
+meta {
+  name: 15 id ไม่ใช่ตัวเลข (400 field เป็น id)
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/abc
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

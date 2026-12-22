@@ -1,0 +1,19 @@
+meta {
+  name: 16 ราคาติดลบ - 400
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "Test", "category": "camera", "status": "available", "pricePerDay": -1, "year": 2568 }
+}
+
+assert {
+  res.status: eq 400
+}

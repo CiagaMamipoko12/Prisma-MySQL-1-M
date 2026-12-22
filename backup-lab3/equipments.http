@@ -1,0 +1,156 @@
+
+### 1. GET รายการอุปกรณ์ทั้งหมด
+GET http://localhost:3000/v1/equipments
+
+
+### 2. GET แบ่งหน้า
+GET http://localhost:3000/v1/equipments?page=1&limit=5
+
+
+### 3. GET กรองตาม category
+GET http://localhost:3000/v1/equipments?category=camera
+
+
+### 4. GET ค้นหาตาม ID
+GET http://localhost:3000/v1/equipments/1
+
+
+### 5. POST เพิ่มอุปกรณ์
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Camera",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+
+### 6. PATCH แก้ไขอุปกรณ์
+PATCH http://localhost:3000/v1/equipments/1
+Content-Type: application/json
+
+{
+  "status": "borrowed"
+}
+
+
+### 7. DELETE ลบอุปกรณ์
+DELETE http://localhost:3000/v1/equipments/10
+
+
+### 8. TEST ข้อมูลผิดพลาด: category ไม่ถูกต้อง
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Camera",
+  "category": "tablet",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+
+### 9. TEST ข้อมูลผิดพลาด: status ไม่ถูกต้อง
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Camera",
+  "category": "camera",
+  "status": "lost",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+
+### 10. TEST ข้อมูลผิดพลาด: name ว่าง
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "   ",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+
+### 11. TEST ข้อมูลผิดพลาด: ราคาเกิน 5000
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Camera",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 6000,
+  "year": 2568
+}
+
+
+### 12. TEST ข้อมูลผิดพลาด: ปีเกินขอบเขต
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Test Camera",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2570
+}
+
+
+### 13. TEST ข้อมูลผิดพลาด: repair แต่มีราคาเช่า
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "name": "Broken Camera",
+  "category": "camera",
+  "status": "repair",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+
+### 14. TEST ข้อมูลผิดพลาด: ส่ง id ผ่าน Body
+POST http://localhost:3000/v1/equipments
+Content-Type: application/json
+
+{
+  "id": 999,
+  "name": "Test Camera",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 500,
+  "year": 2568
+}
+
+
+### 15. TEST ข้อมูลผิดพลาด: PATCH Body ว่าง
+PATCH http://localhost:3000/v1/equipments/1
+Content-Type: application/json
+
+{}
+
+
+### 16. TEST ข้อมูลผิดพลาด: Query page ต่ำกว่า 1
+GET http://localhost:3000/v1/equipments?page=0
+
+
+### 17. TEST ข้อมูลผิดพลาด: Query limit เกิน 50
+GET http://localhost:3000/v1/equipments?limit=100
+
+
+### 18. TEST ข้อมูลผิดพลาด: Query category ไม่ถูกต้อง
+GET http://localhost:3000/v1/equipments?category=tablet
+
+
+### 19. TEST ข้อมูลผิดพลาด: ID ไม่ใช่ตัวเลข
+GET http://localhost:3000/v1/equipments/abc

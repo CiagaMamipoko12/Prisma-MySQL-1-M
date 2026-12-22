@@ -1,0 +1,15 @@
+meta {
+  name: 09 ลบ - 204
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/{{menuId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}

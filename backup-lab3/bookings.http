@@ -1,0 +1,106 @@
+
+### 1. GET รายการจองทั้งหมด
+GET http://localhost:3000/v1/bookings
+
+
+### 2. GET กรองตามห้อง
+GET http://localhost:3000/v1/bookings?room=R301
+
+
+### 3. GET กรองตามวันที่
+GET http://localhost:3000/v1/bookings?date=2026-12-09
+
+
+### 4. GET กรองห้องและวันที่พร้อมกัน
+GET http://localhost:3000/v1/bookings?room=R301&date=2026-12-09
+
+
+### 5. GET แบ่งหน้า
+GET http://localhost:3000/v1/bookings?page=1&limit=2
+
+
+### 6. GET ค้นหาชื่อผู้จอง
+GET http://localhost:3000/v1/bookings/search?q=Golf
+
+
+### 7. POST เพิ่มรายการจอง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 9,
+    "hours": 2
+}
+
+
+### 8. POST ข้อมูลผิด: ห้องไม่ถูกต้อง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R501",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 9,
+    "hours": 2
+}
+
+
+### 9. POST ข้อมูลผิด: วันที่ไม่มีจริง
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-02-31",
+    "startHour": 9,
+    "hours": 2
+}
+
+
+### 10. POST ข้อมูลผิด: เวลาสิ้นสุดเกิน 20:00
+POST http://localhost:3000/v1/bookings
+Content-Type: application/json
+
+{
+    "room": "R301",
+    "bookedBy": "Golf",
+    "date": "2026-12-09",
+    "startHour": 18,
+    "hours": 4
+}
+
+
+### 11. PATCH แก้ไขรายการจอง ID 1
+PATCH http://localhost:3000/v1/bookings/1
+Content-Type: application/json
+
+{
+    "startHour": 10,
+    "hours": 2
+}
+
+
+### 12. PATCH ข้อมูลผิด: เวลาสิ้นสุดเกิน 20:00
+PATCH http://localhost:3000/v1/bookings/1
+Content-Type: application/json
+
+{
+    "startHour": 18,
+    "hours": 4
+}
+
+
+### 13. PATCH ข้อมูลว่าง
+PATCH http://localhost:3000/v1/bookings/1
+Content-Type: application/json
+
+{}
+
+
+### 14. DELETE ลบรายการจอง ID 1
+DELETE http://localhost:3000/v1/bookings/1

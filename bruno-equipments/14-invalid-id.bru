@@ -1,0 +1,16 @@
+meta {
+  name: 14 id ไม่ใช่ตัวเลข - 400
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/abc
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+  res.body.errors[0].field: eq id
+}

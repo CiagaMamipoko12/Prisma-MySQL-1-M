@@ -1,0 +1,19 @@
+meta {
+  name: 16 ห้องไม่ถูกต้อง (400)
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "room": "R501", "bookedBy": "Golf", "date": "2026-12-22", "startHour": 9, "hours": 2 }
+}
+
+assert {
+  res.status: eq 400
+}

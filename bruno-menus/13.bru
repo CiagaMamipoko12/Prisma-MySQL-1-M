@@ -1,0 +1,19 @@
+meta {
+  name: 13 name ว่าง - 400
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "   ", "shop": "ร้านทดสอบ", "category": "rice", "price": 50, "spicyLevel": 0 }
+}
+
+assert {
+  res.status: eq 400
+}

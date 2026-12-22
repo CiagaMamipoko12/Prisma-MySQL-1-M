@@ -1,0 +1,19 @@
+meta {
+  name: 08 แก้ไขรายการที่ไม่มีอยู่ - 404
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/999999
+  body: json
+  auth: none
+}
+
+body:json {
+  { "price": 60 }
+}
+
+assert {
+  res.status: eq 404
+}

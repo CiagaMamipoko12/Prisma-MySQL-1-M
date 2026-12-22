@@ -1,0 +1,19 @@
+meta {
+  name: 07 แก้ไขบางเขตข้อมูล - 200
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/{{menuId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "price": 65, "spicyLevel": 1 }
+}
+
+assert {
+  res.status: eq 200
+}

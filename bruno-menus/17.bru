@@ -1,0 +1,19 @@
+meta {
+  name: 17 sku ยาวเกิน 20 - 400
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "ทดสอบ", "sku": "MN-123456789012345678", "shop": "ร้านทดสอบ", "category": "rice", "price": 50, "spicyLevel": 0 }
+}
+
+assert {
+  res.status: eq 400
+}

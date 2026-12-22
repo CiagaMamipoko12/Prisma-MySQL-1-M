@@ -1,0 +1,19 @@
+meta {
+  name: 15 name ว่าง - 400
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "   ", "category": "camera", "status": "available", "pricePerDay": 500, "year": 2568 }
+}
+
+assert {
+  res.status: eq 400
+}

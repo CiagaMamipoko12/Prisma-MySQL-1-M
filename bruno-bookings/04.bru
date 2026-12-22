@@ -1,0 +1,32 @@
+meta {
+  name: 04 จองห้องใหม่ (201)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookingCode": "BK-0011",
+    "bookedBy": "Golf",
+    "date": "2026-12-22",
+    "startHour": 9,
+    "hours": 2
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("bookingId", res.body.id);
+  }
+}
